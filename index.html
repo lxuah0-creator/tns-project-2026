@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>투발루 국가 원장 · Tuvalu National Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#06141f; --abyss:#0a1f2e; --deep:#0f3346; --tide:#1c5a72;
+    --glow:#4fd1e0; --aqua:#7ee8d6; --gold:#e9b949; --gold-dim:#b48a2e;
+    --foam:#eaf4f6; --mist:#94b2c0; --line:rgba(126,232,214,.16);
+    --serif:'Gowun Batang',serif; --sans:'Noto Sans KR',sans-serif; --mono:'Space Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--foam);font-family:var(--sans);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .ocean-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(120% 80% at 50% -10%, rgba(79,209,224,.10), transparent 55%),
+      radial-gradient(90% 60% at 50% 120%, rgba(6,20,31,1), transparent 60%),
+      linear-gradient(180deg,#08202f 0%,#06141f 45%,#040d15 100%)}
+  .stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .star{position:absolute;width:3px;height:3px;background:var(--gold);border-radius:50%;
+    box-shadow:0 0 8px 1px rgba(233,185,73,.7);opacity:.85;animation:drift 9s ease-in-out infinite}
+  @keyframes drift{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-8px);opacity:.95}}
+  .wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 28px}
+
+  header.top{display:flex;justify-content:space-between;align-items:center;padding:26px 0 0;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:11px;font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:var(--foam)}
+  .brand b{color:var(--gold);font-weight:700}
+  .flagstars{display:inline-flex;gap:3px}
+  .flagstars i{width:6px;height:6px;background:var(--gold);border-radius:50%;box-shadow:0 0 5px rgba(233,185,73,.6)}
+  .topright{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .toptag{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--mist);text-transform:uppercase}
+  .langsel{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .langsel button{background:none;border:none;cursor:pointer;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+    padding:7px 13px;color:var(--mist);transition:.2s}
+  .langsel button:hover{color:var(--foam)}
+  .langsel button.on{background:rgba(233,185,73,.14);color:var(--gold)}
+
+  .hero{padding:78px 0 40px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--glow);margin-bottom:22px}
+  .hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(34px,6vw,64px);line-height:1.12;letter-spacing:-.01em;color:var(--foam)}
+  .hero h1 .wet{color:var(--glow)}
+  .hero p.lead{max-width:580px;margin-top:24px;font-size:clamp(15px,1.7vw,17px);color:var(--mist);font-weight:300}
+  .waterline{margin:34px 0 8px;height:1px;background:linear-gradient(90deg,transparent,var(--tide),var(--glow),var(--tide),transparent);position:relative}
+  .waterline::after{content:'';position:absolute;left:0;right:0;top:1px;height:26px;background:linear-gradient(180deg,rgba(79,209,224,.10),transparent);filter:blur(2px)}
+  .caveat{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:26px;font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--mist)}
+  .caveat span{border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+  .caveat span::before{content:'\25E6 ';color:var(--gold)}
+
+  .tvbanner{display:none;margin-top:22px;border:1px dashed var(--gold-dim);border-radius:10px;padding:12px 16px;
+    background:rgba(233,185,73,.05);font-family:var(--mono);font-size:11.5px;color:var(--gold);letter-spacing:.03em;line-height:1.7}
+  .tvbanner.show{display:block}
+
+  .stage{display:grid;grid-template-columns:1fr 360px;gap:56px;align-items:start;padding:50px 0 96px}
+  @media(max-width:900px){.stage{grid-template-columns:1fr;gap:40px}}
+  .rail{position:sticky;top:30px}
+  @media(max-width:900px){.rail{position:static;order:2}}
+  .rail .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+  .rail h2{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.25;margin-bottom:8px}
+  .factrow{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+  .fact{display:flex;gap:14px;padding:11px 0;align-items:baseline}
+  .fact .n{font-family:var(--mono);font-weight:700;font-size:19px;color:var(--glow);min-width:62px}
+  .fact .n.gold{color:var(--gold);font-size:13px}
+  .fact .t{font-size:13.5px;color:var(--mist);line-height:1.5}
+  .fact .t b{color:var(--foam);font-weight:500}
+  .railnote{margin-top:20px;font-size:12.5px;color:var(--mist);border-left:2px solid var(--gold-dim);padding:2px 0 2px 13px}
+
+  .phonewrap{display:flex;justify-content:center}
+  @media(max-width:900px){.phonewrap{order:1}}
+  .phone{width:340px;max-width:100%;height:710px;background:#040e16;border-radius:44px;padding:11px;
+    border:1px solid rgba(126,232,214,.18);
+    box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.6),inset 0 0 60px rgba(28,90,114,.12);position:relative}
+  .notch{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:120px;height:26px;background:#040e16;border-radius:0 0 16px 16px;z-index:20}
+  .screen{position:absolute;inset:11px;border-radius:34px;overflow:hidden;background:linear-gradient(180deg,#0a2130,#071722);display:none;flex-direction:column}
+  .screen.active{display:flex}
+  .screen-scroll{flex:1;overflow-y:auto;padding:52px 20px 20px;scrollbar-width:none}
+  .screen-scroll::-webkit-scrollbar{display:none}
+  .s-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mist);margin-bottom:5px}
+
+  .s1{justify-content:center;align-items:center;text-align:center;padding:34px 24px}
+  .s1 .stars9{display:flex;gap:5px;margin-bottom:18px}
+  .s1 .stars9 i{width:8px;height:8px;background:var(--gold);border-radius:50%;box-shadow:0 0 6px rgba(233,185,73,.7)}
+  .s1 h3{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.35;margin-bottom:10px}
+  .s1 h3 em{color:var(--glow);font-style:normal}
+  .s1 .sub{font-size:12.5px;color:var(--mist);margin-bottom:26px;max-width:245px}
+  .passport{width:100%;background:linear-gradient(150deg,#0d2c3d,#0a2130);border:1px solid var(--gold-dim);
+    border-radius:16px;padding:20px 18px;text-align:left;position:relative;overflow:hidden;
+    transform:translateY(14px) scale(.97);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s}
+  .passport.issued{transform:none;opacity:1}
+  .passport::after{content:'';position:absolute;right:-30px;top:-30px;width:120px;height:120px;background:radial-gradient(circle,rgba(233,185,73,.18),transparent 70%)}
+  .pp-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  .pp-head .cty{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+  .pp-head .globe{width:22px;height:22px;border:1px solid var(--tide);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--glow)}
+  .pp-name{font-family:var(--serif);font-weight:700;font-size:22px;color:var(--foam);margin-bottom:2px}
+  .pp-en{font-family:var(--mono);font-size:10px;color:var(--mist);letter-spacing:.08em;margin-bottom:16px}
+  .pp-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:16px}
+  .pp-grid div span{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:var(--mist);text-transform:uppercase}
+  .pp-grid div b{font-family:var(--mono);font-size:12.5px;color:var(--foam);font-weight:700}
+  .pp-badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9px;letter-spacing:.06em;
+    color:var(--gold);border:1px solid var(--gold-dim);border-radius:999px;padding:5px 10px}
+  .pp-badge .dot{width:6px;height:6px;background:var(--gold);border-radius:50%;box-shadow:0 0 6px var(--gold);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .qr{position:absolute;bottom:16px;right:16px;width:38px;height:38px;border-radius:6px;
+    background:linear-gradient(90deg,var(--foam) 40%,transparent 0) 0 0/8px 8px,
+      linear-gradient(var(--foam) 40%,transparent 0) 0 0/8px 8px,#0a2130;opacity:.85;mix-blend-mode:screen}
+
+  .btn{width:100%;border:none;border-radius:12px;padding:14px;font-family:var(--sans);font-weight:500;font-size:13.5px;
+    cursor:pointer;transition:transform .15s,box-shadow .2s;letter-spacing:.02em}
+  .btn:active{transform:translateY(1px)}
+  .btn-gold{background:linear-gradient(135deg,var(--gold),#d5a231);color:#26170a;box-shadow:0 8px 24px -8px rgba(233,185,73,.5)}
+  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--foam)}
+  .btn-cyan{background:linear-gradient(135deg,var(--glow),#38b6c7);color:#062028;box-shadow:0 8px 24px -8px rgba(79,209,224,.45)}
+  .s1 .btn{margin-top:24px}
+
+  .chip{display:flex;align-items:center;gap:12px;background:rgba(233,185,73,.06);border:1px solid var(--gold-dim);border-radius:14px;padding:12px 14px;margin-bottom:20px}
+  .chip .av{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#123a4f,#0a2130);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;color:var(--gold);font-size:18px}
+  .chip .who b{display:block;font-family:var(--serif);font-size:15px;color:var(--foam)}
+  .chip .who span{font-family:var(--mono);font-size:10px;color:var(--mist);letter-spacing:.06em}
+  .chip .st{margin-left:auto;font-family:var(--mono);font-size:8.5px;color:var(--gold);text-align:right;line-height:1.6}
+
+  .map{position:relative;height:150px;border:1px solid var(--line);border-radius:14px;
+    background:radial-gradient(90% 90% at 50% 40%,rgba(28,90,114,.25),rgba(7,23,34,.6));overflow:hidden;margin-bottom:8px}
+  .map .pt{position:absolute;width:5px;height:5px;background:var(--glow);border-radius:50%;box-shadow:0 0 8px 2px rgba(79,209,224,.7);animation:blink 3s infinite}
+  .map .pt.g{background:var(--gold);box-shadow:0 0 8px 2px rgba(233,185,73,.7)}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+  .map .lbl{position:absolute;font-family:var(--mono);font-size:8px;color:var(--mist);letter-spacing:.05em;white-space:nowrap}
+  .counter{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 24px;gap:10px}
+  .counter .big{font-family:var(--mono);font-weight:700;font-size:25px;color:var(--foam)}
+  .counter .big em{color:var(--glow);font-style:normal}
+  .counter .cap{font-family:var(--mono);font-size:8.5px;color:var(--mist);letter-spacing:.08em;text-transform:uppercase;text-align:right;line-height:1.7}
+  .sub-h{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua);margin:6px 0 10px}
+  .feed{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .feed .row{display:flex;gap:10px;padding:12px 13px;border-bottom:1px solid var(--line);font-size:11.5px;color:var(--foam);align-items:center}
+  .feed .row:last-child{border:none}
+  .feed .row .ic{width:26px;height:26px;border-radius:8px;background:rgba(79,209,224,.1);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+  .feed .row .meta{font-family:var(--mono);font-size:9px;color:var(--mist);margin-left:auto;flex-shrink:0}
+
+  .card{border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:16px;background:rgba(15,51,70,.3)}
+  .card .tag{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+  .card .q{font-size:13px;color:var(--foam);line-height:1.55;margin-bottom:14px;font-weight:400}
+  .votebar{height:8px;border-radius:5px;background:rgba(255,255,255,.06);overflow:hidden;display:flex;margin-bottom:8px}
+  .votebar .yes{background:linear-gradient(90deg,var(--glow),var(--aqua));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+  .votebar .no{background:var(--tide);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+  .votemeta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9.5px;color:var(--mist);margin-bottom:14px;gap:6px}
+  .votemeta b{color:var(--foam)}
+  .votebtns{display:flex;gap:9px}
+  .votebtns .btn{padding:11px;font-size:12.5px}
+  .voted-msg{font-family:var(--mono);font-size:9.5px;color:var(--gold);text-align:center;margin-top:12px;opacity:0;transition:opacity .4s}
+  .voted-msg.show{opacity:1}
+
+  .taxrow{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:10px}
+  .taxrow .ic{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;background:rgba(233,185,73,.1)}
+  .taxrow .tx{flex:1;min-width:0}
+  .taxrow .tx b{display:block;font-size:12px;color:var(--foam);font-weight:500}
+  .taxrow .tx span{font-family:var(--mono);font-size:9px;color:var(--mist)}
+  .pill{font-family:var(--mono);font-size:8.5px;padding:5px 9px;border-radius:999px;white-space:nowrap;cursor:pointer;transition:.2s}
+  .pill.done{background:rgba(233,185,73,.14);color:var(--gold);border:1px solid var(--gold-dim);cursor:default}
+  .pill.todo{background:rgba(79,209,224,.1);color:var(--glow);border:1px solid var(--line)}
+  .pill.todo:hover{background:rgba(79,209,224,.2)}
+  .fulfil{margin-top:14px;text-align:center;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--mist);
+    border:1px dashed var(--line);border-radius:10px;padding:11px;transition:.4s}
+  .fulfil.on{color:var(--gold);border-color:var(--gold-dim);background:rgba(233,185,73,.05)}
+
+  .wallet{border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px;background:linear-gradient(150deg,rgba(79,209,224,.08),rgba(15,51,70,.3))}
+  .wallet .wl{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--aqua);margin-bottom:6px}
+  .wallet .amt{font-family:var(--mono);font-weight:700;font-size:29px;color:var(--foam);margin-bottom:2px}
+  .wallet .amt em{color:var(--glow);font-style:normal;font-size:16px}
+  .wallet .note{font-size:10.5px;color:var(--mist);line-height:1.6}
+  .tokens{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+  .token{border:1px solid var(--line);border-radius:12px;padding:12px}
+  .token span{font-family:var(--mono);font-size:8.5px;color:var(--mist);letter-spacing:.05em;display:block;margin-bottom:5px}
+  .token b{font-family:var(--mono);font-size:16px;color:var(--gold);font-weight:700}
+  .token small{font-family:var(--mono);font-size:9px;color:var(--mist);font-weight:400}
+  .swap{border:1px solid var(--gold-dim);border-radius:14px;padding:15px;background:rgba(233,185,73,.05)}
+  .swap .tag{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+  .swap h4{font-family:var(--serif);font-size:15px;color:var(--foam);margin-bottom:5px}
+  .swap p{font-size:11px;color:var(--mist);margin-bottom:13px;line-height:1.6}
+  .swap .btn{padding:12px;font-size:12.5px}
+  .swap-done{display:none;text-align:center;padding:6px 0}
+  .swap-done.show{display:block}
+  .swap-done .k{font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:.03em;line-height:1.6}
+
+  .tabbar{display:flex;border-top:1px solid var(--line);background:rgba(4,14,22,.85);backdrop-filter:blur(8px)}
+  .tabbar button{flex:1;background:none;border:none;padding:12px 4px 16px;cursor:pointer;color:var(--mist);
+    font-family:var(--sans);font-size:9.5px;font-weight:400;display:flex;flex-direction:column;align-items:center;gap:5px;transition:color .2s}
+  .tabbar button .ti{font-size:16px;line-height:1}
+  .tabbar button.on{color:var(--gold)}
+  .tabbar button.on .ti{filter:drop-shadow(0 0 6px rgba(233,185,73,.5))}
+
+  .foot{border-top:1px solid var(--line);padding:44px 0 70px;position:relative;z-index:2}
+  .foot .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  @media(max-width:720px){.foot .fgrid{grid-template-columns:1fr;gap:26px}}
+  .foot h3{font-family:var(--serif);font-size:20px;margin-bottom:14px;color:var(--foam)}
+  .foot p{font-size:13.5px;color:var(--mist);line-height:1.75}
+  .foot .stamp{font-family:var(--mono);font-size:11px;color:var(--tide);letter-spacing:.1em;margin-top:30px}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ocean-bg"></div>
+<div class="stars" id="starfield"></div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="flagstars"><i></i><i></i><i></i></span>
+      <span data-i="brand">투발루 <b>국가 원장</b></span>
+    </div>
+    <div class="topright">
+      <div class="toptag">Tuvalu National Ledger · T-NS 2.0</div>
+      <div class="langsel" role="group" aria-label="Language">
+        <button data-lang="ko" class="on">한국어</button>
+        <button data-lang="en">ENGLISH</button>
+        <button data-lang="tvl">TE GANA</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow" data-i="eyebrow"></div>
+    <h1 data-i="h1"></h1>
+    <p class="lead" data-i="lead"></p>
+    <div class="waterline"></div>
+    <div class="caveat">
+      <span data-i="cav1"></span><span data-i="cav2"></span><span data-i="cav3"></span>
+    </div>
+    <div class="tvbanner" id="tvbanner" data-i="tvnote"></div>
+  </section>
+
+  <section class="stage">
+    <div class="rail">
+      <div class="kicker" id="r-kicker"></div>
+      <h2 id="r-title"></h2>
+      <div class="factrow" id="r-facts"></div>
+      <div class="railnote" id="r-note"></div>
+    </div>
+
+    <div class="phonewrap">
+      <div class="phone">
+        <div class="notch"></div>
+
+        <div class="screen active s1" data-screen="1">
+          <div class="stars9"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <h3 data-i="s1h"></h3>
+          <div class="sub" data-i="s1sub"></div>
+          <div class="passport" id="passport">
+            <div class="pp-head"><span class="cty" data-i="ppcty"></span><span class="globe">&#9672;</span></div>
+            <div class="pp-name" data-i="ppname"></div>
+            <div class="pp-en">KIM RIA</div>
+            <div class="pp-grid">
+              <div><span data-i="ppid"></span><b>TV-30401</b></div>
+              <div><span data-i="ppdate"></span><b>2026.07</b></div>
+            </div>
+            <div class="pp-badge"><span class="dot"></span><span data-i="ppbadge"></span></div>
+            <div class="qr"></div>
+          </div>
+          <button class="btn btn-gold" id="issueBtn" data-i="s1btn"></button>
+        </div>
+
+        <div class="screen" data-screen="2">
+          <div class="screen-scroll">
+            <div class="s-eyebrow" data-i="s2eye"></div>
+            <div class="chip">
+              <div class="av" data-i="avinit"></div>
+              <div class="who"><b data-i="ppname"></b><span>TV-30401</span></div>
+              <div class="st" data-i="chipst"></div>
+            </div>
+            <div class="sub-h" data-i="s2map"></div>
+            <div class="map" id="map"></div>
+            <div class="counter">
+              <div class="big"><em id="cnum">0</em><span data-i="unit"></span></div>
+              <div class="cap" data-i="ccap1"></div>
+            </div>
+            <div class="sub-h" data-i="s2act"></div>
+            <div class="feed">
+              <div class="row"><div class="ic">&#128499;</div><span data-i="f1"></span><div class="meta">D-2</div></div>
+              <div class="row"><div class="ic">&#128214;</div><span data-i="f2"></span><div class="meta">+12</div></div>
+              <div class="row"><div class="ic">&#129309;</div><span data-i="f3"></span><div class="meta" data-i="fm3"></div></div>
+            </div>
+          </div>
+          <nav class="tabbar" data-tabs></nav>
+        </div>
+
+        <div class="screen" data-screen="3">
+          <div class="screen-scroll">
+            <div class="s-eyebrow" data-i="s3eye"></div>
+            <div class="sub-h" data-i="s3agora"></div>
+            <div class="card">
+              <div class="tag" data-i="s3tag"></div>
+              <div class="q" data-i="s3q"></div>
+              <div class="votebar"><div class="yes" id="vyes" style="width:54%"></div><div class="no" id="vno" style="width:46%"></div></div>
+              <div class="votemeta"><span><span data-i="yes"></span> <b id="pyes">54%</b></span><span id="vtotal"></span><span><span data-i="no"></span> <b id="pno">46%</b></span></div>
+              <div class="votebtns">
+                <button class="btn btn-cyan" data-vote="yes" data-i="yes"></button>
+                <button class="btn btn-ghost" data-vote="no" data-i="no"></button>
+              </div>
+              <div class="voted-msg" id="votedMsg" data-i="voted"></div>
+            </div>
+            <div class="sub-h" data-i="s3duty"></div>
+            <div class="taxrow">
+              <div class="ic">&#129534;</div>
+              <div class="tx"><b data-i="tax1"></b><span data-i="tax1s"></span></div>
+              <span class="pill done" data-i="linked"></span>
+            </div>
+            <div class="taxrow">
+              <div class="ic">&#127760;</div>
+              <div class="tx"><b data-i="tax2"></b><span data-i="tax2s"></span></div>
+              <span class="pill todo" data-contrib data-i="verify"></span>
+            </div>
+            <div class="fulfil" id="fulfil"></div>
+          </div>
+          <nav class="tabbar" data-tabs></nav>
+        </div>
+
+        <div class="screen" data-screen="4">
+          <div class="screen-scroll">
+            <div class="s-eyebrow" data-i="s4eye"></div>
+            <div class="wallet">
+              <div class="wl" data-i="divid"></div>
+              <div class="amt">A$ 312<em>.40</em></div>
+              <div class="note" data-i="dividnote"></div>
+            </div>
+            <div class="sub-h" data-i="s4assets"></div>
+            <div class="tokens">
+              <div class="token"><span data-i="tok1"></span><b>0.0042 <small>TVF</small></b></div>
+              <div class="token"><span data-i="tok2"></span><b>18.6 <small>tCO&#8322;</small></b></div>
+            </div>
+            <div class="swap">
+              <div class="tag" data-i="swaptag"></div>
+              <h4 data-i="swaph"></h4>
+              <p data-i="swapp"></p>
+              <button class="btn btn-gold" id="swapBtn" data-i="swapbtn"></button>
+              <div class="swap-done" id="swapDone"><div class="k" data-i="swapdone"></div></div>
+            </div>
+          </div>
+          <nav class="tabbar" data-tabs></nav>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="foot">
+    <div class="fgrid">
+      <div><h3 data-i="fh1"></h3><p data-i="fp1"></p></div>
+      <div><h3 data-i="fh2"></h3><p data-i="fp2"></p></div>
+    </div>
+    <div class="stamp" data-i="stamp"></div>
+  </section>
+</div>
+
+<script>
+(function(){
+var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+var D={
+ko:{
+ brand:'투발루 <b>국가 원장</b>',
+ eyebrow:'기후 위기 영토 상실 국가 · 온라인 시민권 프로토타입',
+ h1:'영토는 잠겨도,<br>국민은 <span class="wet">사라지지 않는다</span>',
+ lead:'해수면 상승으로 국토를 잃어가는 투발루 국민이, 흩어진 세계 어디에서든 자신의 신분과 참정권, 그리고 바다에 대한 권리를 지켜낼 수 있도록 설계한 디지털 시민권 개념 프로토타입입니다. 70명 설문 데이터와 하버마스의 소통 철학을 화면마다 반영했습니다.',
+ cav1:'개념 시연용 프로토타입', cav2:'블록체인·토큰화 미구현', cav3:'당사자 미검증 설계안',
+ tvnote:'',
+ s1h:'당신은 여전히<br><em>투발루의 국민</em>입니다',
+ s1sub:'국토가 잠겨도, 이 여권이 당신이 어느 공동체의 온전한 일원인지를 증명합니다.',
+ ppcty:'Sovereign State of Tuvalu', ppname:'김리아', ppid:'시민번호', ppdate:'발급일',
+ ppbadge:'ACTIVE SOVEREIGN CITIZEN', s1btn:'내 시민권 발급받기', s1btn2:'시민권으로 들어가기',
+ avinit:'리', chipst:'주권 시민<br>인증됨',
+ s2eye:'홈 · 성원권 대시보드', s2map:'전 세계의 투발루', unit:'명',
+ ccap1:'지금 접속 중<br><span id="ccnt">0</span>개국에서',
+ s2act:'공동체 활동',
+ f1:'망명정부 예산안 표결 진행 중', f2:'투발루어 구술 기록 128건 수집', f3:'청소년 멘토링 34쌍 매칭', fm3:'진행',
+ s3eye:'참정권 · 소통적 조세', s3agora:'디지털 공론장', s3tag:'진행 중인 표결 · 안건 07',
+ s3q:'호주 정착지의 이주민 자녀 이중언어 교육 예산을 우선 배정하는 데 동의하십니까?',
+ yes:'찬성', no:'반대', total:'1,204명 참여', total2:'1,205명 참여',
+ voted:'표가 기록되었습니다 · 주권자로서의 한 표',
+ s3duty:'소통적 기여 · 시민 의무',
+ tax1:'호주 납세 영수증 연동', tax1s:'이중과세 방지 · 의무 이행 인정',
+ tax2:'투발루어 복원 프로젝트', tax2s:'사회적 기여 활동',
+ linked:'연동 완료', verify:'인증하기', verified:'인증 완료',
+ duty1:'이번 달 시민 의무 이행: <b>1 / 2</b>', duty2:'이번 달 시민 의무 이행: <b>2 / 2 완료</b>',
+ s4eye:'주권 경제 원장', divid:'이번 달 배당',
+ dividnote:'배타적경제수역 해양 권리 지분에서 발생 · 시혜가 아닌 나의 몫',
+ s4assets:'보유 해양 자산', tok1:'어업 쿼터 지분', tok2:'탄소배출권',
+ swaptag:'실물 거주권 스왑', swaph:'정착 거점 · Nadi Town Node',
+ swapp:'피지 내 확보된 오프라인 정착지 분양이 열렸습니다. 보유 지분을 반납하고 우선 입주권으로 전환할 수 있습니다.',
+ swapbtn:'지분 반납하고 우선 입주 신청', swapdone:'&#10003; 신청 접수됨 · 온라인 시민권이 실물 생존권으로',
+ tabs:['성원권','참정·조세','경제원장'],
+ fh1:'이 프로토타입이 증명하려는 것',
+ fp1:'설문에서 국민이 가장 먼저 요구한 것은 복지(7%)가 아니라 신분 증명(57%)이었습니다. 사람이 가장 두려워하는 것은 물질적 빈곤이 아니라 공동체에서 배제되는 것—하버마스가 말한 성원권의 상실—이라는 통찰을, 여권을 첫 화면에 둔 이 앱이 그대로 구현합니다.',
+ fh2:'정직하게 밝혀두는 한계',
+ fp2:'본 설문(N=70)은 투발루 당사자가 아닌 제3자 집단의 인식을 측정한 것으로, 가상 국가성의 수용 가능성에 대한 참조 자료일 뿐 당사자의 실제 수요를 대체하지 못합니다. 배타적경제수역의 법적 지위, 수용국 사법권과의 충돌 역시 국제 규범의 정비가 선행되어야 하는 과제입니다. 실제 구현에는 투발루 국민 대상의 후속 검증이 반드시 필요합니다.',
+ stamp:'T-NS 2.0 · 인간 중심 역방향 거버넌스 · 30401 김리아',
+ rail:{
+  1:{no:'화면 01 / 04',t:'디지털 여권 발급',
+     f:[['57%','온라인 시민권에 <b>가장 먼저 필요한 서비스</b>로 신분 증명을 꼽음 (복지 7%)'],['g','하버마스','<b>성원권</b> — 공동체의 온전한 일원으로 인정받을 권리']],
+     n:'앱을 여는 첫 순간을 “여권을 되찾는 순간”으로 설계해, 이 앱의 존재 이유가 성원권임을 각인시킵니다.'},
+  2:{no:'화면 02 / 04',t:'성원권 대시보드',
+     f:[['79%','살 곳을 잃어도 <b>온라인 시민권으로 정체성을 유지</b>하겠다고 응답'],['g','하버마스','흩어진 국민을 잇는 <b>연대의 장</b> — 고립감의 방지']],
+     n:'세계로 파편화된 국민의 실시간 접속을 시각화해, 영토 상실이 곧 공동체 해체가 아님을 보여줍니다.'},
+  3:{no:'화면 03 / 04',t:'참정권과 소통적 조세',
+     f:[['54%','국외 이주민의 <b>온라인 자국 선거 참여</b>에 찬성'],['58%','가상 국가를 위한 <b>세금·봉사 참여 의사</b>를 밝힘'],['g','하버마스','<b>공론장·소통적 행위</b> — 대화와 합의로 유지되는 정당성']],
+     n:'납세를 강제가 아닌 소통적 기여로 재정의합니다. 데모에서는 표결 1건·기여 1건만 실제로 작동합니다.'},
+  4:{no:'화면 04 / 04',t:'주권 경제 원장',
+     f:[['64%','<b>행정 시스템이 살아있다면</b> 국가로 인정하겠다고 응답'],['g','하버마스','<b>생활세계의 식민화 방지</b> — 경제적 예속으로부터의 자립']],
+     n:'배타적경제수역의 해양 권리를 자산화하고, 최종적으로 실물 거주권으로 전환하는 경로까지 이어집니다.'}
+ }
+},
+en:{
+ brand:'Tuvalu <b>National Ledger</b>',
+ eyebrow:'Climate displacement &middot; Online citizenship prototype',
+ h1:'The land may sink,<br>the people <span class="wet">will not</span>',
+ lead:'A concept prototype for digital citizenship, designed so that Tuvaluans losing their homeland to sea-level rise can hold on to their identity, their vote, and their rights to the ocean &mdash; from anywhere in the world. Every screen is grounded in survey data (N=70) and in Habermas&rsquo;s theory of communicative action.',
+ cav1:'Concept demo only', cav2:'Blockchain not implemented', cav3:'Not yet validated with Tuvaluans',
+ tvnote:'',
+ s1h:'You are still<br><em>a citizen of Tuvalu</em>',
+ s1sub:'Even if the land goes under, this passport proves whose community you fully belong to.',
+ ppcty:'Sovereign State of Tuvalu', ppname:'KIM RIA', ppid:'CITIZEN NO.', ppdate:'ISSUED',
+ ppbadge:'ACTIVE SOVEREIGN CITIZEN', s1btn:'Issue my citizenship', s1btn2:'Enter my citizenship',
+ avinit:'K', chipst:'Sovereign citizen<br>verified',
+ s2eye:'Home &middot; Membership dashboard', s2map:'Tuvalu across the world', unit:' people',
+ ccap1:'online right now<br>across <span id="ccnt">0</span> countries',
+ s2act:'Community activity',
+ f1:'Vote open on the government-in-exile budget', f2:'128 oral records of the Tuvaluan language', f3:'34 youth mentoring pairs matched', fm3:'active',
+ s3eye:'Suffrage &middot; Communicative contribution', s3agora:'Digital public sphere', s3tag:'Open vote &middot; Motion 07',
+ s3q:'Do you support prioritising bilingual education funding for migrant children in the Australian settlement?',
+ yes:'Yes', no:'No', total:'1,204 voting', total2:'1,205 voting',
+ voted:'Your vote is recorded &middot; one vote as a sovereign',
+ s3duty:'Communicative contribution &middot; Civic duty',
+ tax1:'Australian tax receipt linked', tax1s:'Prevents double taxation &middot; counted as duty met',
+ tax2:'Tuvaluan language revival', tax2s:'Social contribution activity',
+ linked:'Linked', verify:'Verify', verified:'Verified',
+ duty1:'Civic duty this month: <b>1 / 2</b>', duty2:'Civic duty this month: <b>2 / 2 complete</b>',
+ s4eye:'Sovereign economic ledger', divid:'This month&rsquo;s dividend',
+ dividnote:'From your share of ocean rights in the exclusive economic zone &mdash; earned, not granted',
+ s4assets:'Ocean assets held', tok1:'Fishing quota share', tok2:'Carbon credits',
+ swaptag:'Swap for physical residency', swaph:'Settlement node &middot; Nadi Town Node',
+ swapp:'Housing in the secured offline settlement in Fiji is now open. You may return your asset share in exchange for priority residency.',
+ swapbtn:'Return share for priority residency', swapdone:'&#10003; Application received &middot; online citizenship becomes a real home',
+ tabs:['Membership','Vote &amp; duty','Ledger'],
+ fh1:'What this prototype argues',
+ fp1:'When asked what an online citizenship must provide first, respondents chose proof of identity (57%) far above welfare benefits (7%). What people fear most is not material poverty but exclusion from the community &mdash; the loss of membership Habermas describes. Putting the passport on the very first screen is that finding, built into an interface.',
+ fh2:'Stated limitations',
+ fp2:'This survey (N=70) measured the perceptions of a third-party group, not Tuvaluans themselves. It indicates that statehood without territory can be publicly accepted, but it cannot stand in for the needs of the people it concerns. The legal status of the exclusive economic zone after submergence, and conflicts with host-state jurisdiction, likewise depend on international norms that do not yet exist. Any real implementation would require validation with Tuvaluan citizens first.',
+ stamp:'T-NS 2.0 &middot; Human-centred reverse governance &middot; Kim Ria',
+ rail:{
+  1:{no:'Screen 01 / 04',t:'Issuing the digital passport',
+     f:[['57%','named <b>proof of identity</b> the first thing an online citizenship must provide (welfare: 7%)'],['g','Habermas','<b>Membership</b> &mdash; the right to be recognised as a full member of a community']],
+     n:'The first moment in the app is the moment a passport is regained, so the reason this app exists is legible immediately.'},
+  2:{no:'Screen 02 / 04',t:'Membership dashboard',
+     f:[['79%','would <b>keep their national identity through online citizenship</b> even after losing their home'],['g','Habermas','A <b>space of solidarity</b> for a scattered people &mdash; against isolation']],
+     n:'Showing citizens online in real time across the world makes the point that losing territory is not the same as losing a community.'},
+  3:{no:'Screen 03 / 04',t:'Suffrage and communicative contribution',
+     f:[['54%','support <b>voting in national elections online</b> from abroad'],['58%','are willing to <b>pay tax or contribute service</b> to a virtual state'],['g','Habermas','<b>Public sphere and communicative action</b> &mdash; legitimacy through dialogue']],
+     n:'Taxation is reframed as communicative contribution rather than coercion. In this demo one vote and one contribution are interactive.'},
+  4:{no:'Screen 04 / 04',t:'Sovereign economic ledger',
+     f:[['64%','would still call it a state <b>if the administrative system survives</b>'],['g','Habermas','<b>Against colonisation of the lifeworld</b> &mdash; independence from economic subjection']],
+     n:'Ocean rights in the exclusive economic zone become assets, and finally convert into a physical right to live somewhere.'}
+ }
+},
+tvl:{
+ brand:'Tuvalu <b>National Ledger</b>',
+ eyebrow:'Fenua e ngalo i te tai &middot; Tino fenua i luga o te initaneti',
+ h1:'E ngalo te fenua,<br>kae <span class="wet">se ngalo te kau tino</span>',
+ lead:'Se fakatusa (prototype) mo te tino fenua i luga o te initaneti, ke mafai ne tino Tuvalu kolaa e ngalo olotou fenua i te sukesuke o te tai o tausi olotou igoa, olotou palota, mo olotou aia ki te moana &mdash; i so se koga i te lalolagi. E fakavae ki te sukesuke (N=70) mo te filosofia a Habermas.',
+ cav1:'Fakatusa fua &middot; concept demo', cav2:'Blockchain e seki fai', cav3:'E seki fakatalitonu ne tino Tuvalu',
+ tvnote:'&#9888; Te &lsquo;gana Tuvalu i konei se fakaliliuga fakatusa fua &mdash; e manakogina ke onoono kae fakatonutonu ne se tino e iloa te &lsquo;gana. / Tuvaluan text here is a draft translation and must be checked by a native speaker before any real use.',
+ s1h:'Koe se tino<br><em>Tuvalu koa nei</em>',
+ s1sub:'E tiga e ngalo te fenua, e fakamaoni ne te pasipoti tenei me ne tino koe o tefea kaaiga.',
+ ppcty:'Sovereign State of Tuvalu', ppname:'KIM RIA', ppid:'NUMELO TINO', ppdate:'ASO TUKU',
+ ppbadge:'ACTIVE SOVEREIGN CITIZEN', s1btn:'Tuku mai taku tino fenua', s1btn2:'Ulu ki taku tino fenua',
+ avinit:'K', chipst:'Tino fenua<br>fakamaonigina',
+ s2eye:'Fale &middot; Fakaasiga o te kaaiga', s2map:'Tuvalu i te lalolagi', unit:' tino',
+ ccap1:'e i luga nei<br>mai i <span id="ccnt">0</span> fenua',
+ s2act:'Galuega a te kaaiga',
+ f1:'Palota ki te tupe a te malo &mdash; e fai nei', f2:'128 pati o te &lsquo;gana Tuvalu ne tuku', f3:'34 tauta talavou ne fakatasi', fm3:'e fai',
+ s3eye:'Aia palota &middot; Tokoga o te kaaiga', s3agora:'Koga sautala i luga o te initaneti', s3tag:'Palota e fai &middot; Mataupu 07',
+ s3q:'E lotoma&lsquo;lie koe ke muamua te tupe mo te akoga i &lsquo;gana e lua mo tamaliki Tuvalu i Ausetalia?',
+ yes:'Ioo', no:'Ikai', total:'1,204 tino', total2:'1,205 tino',
+ voted:'Ko tuku tau palota &middot; tau palota e pelu ki te fenua',
+ s3duty:'Tokoga fakakaaiga &middot; Tiute a te tino fenua',
+ tax1:'Lisiti lafoga Ausetalia ne fakapili', tax1s:'Puipui mai te lafoga faalua &middot; ko oti te tiute',
+ tax2:'Galuega tausi te &lsquo;gana Tuvalu', tax2s:'Tokoga ki te kaaiga',
+ linked:'Fakapili', verify:'Fakamaoni', verified:'Fakamaonigina',
+ duty1:'Tiute i te masina nei: <b>1 / 2</b>', duty2:'Tiute i te masina nei: <b>2 / 2 oti</b>',
+ s4eye:'Tusi tupe a te fenua', divid:'Tupe o te masina nei',
+ dividnote:'Mai tau tufaaga i te aia moana o te EEZ &mdash; se meaalofa, kae ko tau mea totino',
+ s4assets:'Koloa moana e maua', tok1:'Tufaaga fai&lsquo;ika', tok2:'Aia kaponi',
+ swaptag:'Fesuiaki mo se koga nofo', swaph:'Koga nofo &middot; Nadi Town Node',
+ swapp:'Ko tala mai te koga nofo i Fiti. E mafai o toe tuku tau tufaaga koloa kae maua se aia ke muamua koe o nofo.',
+ swapbtn:'Tuku te tufaaga ke maua te aia nofo', swapdone:'&#10003; Ko maua tau talosaga &middot; te tino fenua i luga o te initaneti e fai ma koga nofo',
+ tabs:['Kaaiga','Palota','Tusi tupe'],
+ fh1:'Te mea e fakamaoni ne te fakatusa tenei',
+ fp1:'I te sukesuke, e 57% ne filifili te fakamaoniga o te igoa (identity) e muamua i lo te fesoasoani tupe (7%). Te mea e mataku ei te tino, se ko te mativa, kae ko te tiakina keatea mai te kaaiga &mdash; ko te &lsquo;galo o te membership e fai mai a Habermas. Tela la, ko te pasipoti e tu i te laulau muamua.',
+ fh2:'Mea e seki oti',
+ fp2:'Te sukesuke tenei (N=70) ne fai ki tino e se ni tino Tuvalu. E fakaasi mai me e mafai o talia se fenua e seai sona laukele, kae se mafai o suitulaga ki manakoga totino o tino Tuvalu. Ko te tulaga faka-tulafono o te EEZ mo te fetaui mo tulafono a fenua kolaa e nofo ei tino, e manakogina ke fakatonutonu muamua ne te lalolagi. A ko te fakagaluega moni, e manakogina ke fakatalitonu muamua ne tino Tuvalu.',
+ stamp:'T-NS 2.0 &middot; Pulega fou mo te tino &middot; Kim Ria',
+ rail:{
+  1:{no:'Laulau 01 / 04',t:'Tuku o te pasipoti initaneti',
+     f:[['57%','ne fai mai me ko te <b>fakamaoniga o te igoa</b> e muamua i te tino fenua initaneti (fesoasoani tupe: 7%)'],['g','Habermas','<b>Membership</b> &mdash; te aia ke talia koe ma se tino tonu o te kaaiga']],
+     n:'Te laulau muamua ko te taimi e toe maua ei te pasipoti &mdash; tela te pogai o te app tenei.'},
+  2:{no:'Laulau 02 / 04',t:'Fakaasiga o te kaaiga',
+     f:[['79%','ka <b>tausi olotou igoa fenua</b> e auala i te tino fenua initaneti'],['g','Habermas','Se <b>koga fakatasi</b> mo tino ne salalau &mdash; ke se tuulafoai']],
+     n:'E fakaasi mai tino Tuvalu i te lalolagi kaatoa &mdash; e ngalo te fenua, kae se ngalo te kaaiga.'},
+  3:{no:'Laulau 03 / 04',t:'Aia palota mo te tokoga',
+     f:[['54%','e lotoma&lsquo;lie ke <b>palota i luga o te initaneti</b> mai fafo'],['58%','e loto ke <b>totogi lafoga io me tokoga</b> ki te fenua initaneti'],['g','Habermas','<b>Public sphere</b> &mdash; te tonu e maua i te sautala']],
+     n:'Te lafoga e liliu ma se tokoga fakakaaiga, se ko se fakamalosi. I te fakatusa tenei, e tasi te palota mo te tokoga e gaalue.'},
+  4:{no:'Laulau 04 / 04',t:'Tusi tupe a te fenua',
+     f:[['64%','ka taku ne latou se fenua <b>maafai e ola te pulega</b>'],['g','Habermas','<b>Puipui te olaga</b> &mdash; ke se pologa i te tupe']],
+     n:'Te aia moana i te EEZ e fai ma koloa, kae iku ki se aia moni ke nofo ai i se koga.'}
+ }
+}};
+
+var cur='ko';
+
+/* stars */
+var sf=document.getElementById('starfield');
+for(var i=0;i<9;i++){var s=document.createElement('div');s.className='star';
+  s.style.left=(8+Math.random()*84)+'%';s.style.top=(6+Math.random()*40)+'%';
+  s.style.animationDelay=(Math.random()*9)+'s';sf.appendChild(s);}
+
+/* map */
+var map=document.getElementById('map');
+var pts=[[22,60,'Fiji'],[38,72,'Australia'],[55,80,'NZ'],[70,40,'Korea'],[82,55,'USA'],[15,35,''],[48,30,''],[63,66,''],[33,48,''],[88,30,'']];
+pts.forEach(function(p,idx){
+  var d=document.createElement('div');d.className='pt'+(idx%4===0?' g':'');
+  d.style.left=p[0]+'%';d.style.top=p[1]+'%';d.style.animationDelay=(Math.random()*3)+'s';map.appendChild(d);
+  if(p[2]){var l=document.createElement('div');l.className='lbl';l.textContent=p[2];
+    l.style.left=(p[0]+3)+'%';l.style.top=(p[1]-2)+'%';map.appendChild(l);}
+});
+
+var state={screen:1,issued:false,voted:false,contrib:false,swapped:false,counted:false};
+
+function t(k){return D[cur][k];}
+
+function applyLang(){
+  document.querySelectorAll('[data-i]').forEach(function(el){
+    var k=el.getAttribute('data-i');var v=D[cur][k];
+    if(typeof v==='string') el.innerHTML=v;
+  });
+  document.getElementById('tvbanner').classList.toggle('show',cur==='tvl');
+  document.documentElement.lang = cur==='ko'?'ko':(cur==='en'?'en':'tvl');
+  /* dynamic bits that depend on state */
+  document.getElementById('issueBtn').innerHTML = state.issued? t('s1btn2') : t('s1btn');
+  document.getElementById('vtotal').innerHTML = state.voted? t('total2') : t('total');
+  document.getElementById('fulfil').innerHTML = state.contrib? t('duty2') : t('duty1');
+  if(state.contrib){var p=document.querySelector('[data-contrib]');p.innerHTML=t('verified');}
+  if(state.swapped){document.getElementById('swapBtn').style.display='none';}
+  /* tabs */
+  document.querySelectorAll('[data-tabs]').forEach(function(nav){
+    nav.querySelectorAll('button').forEach(function(b,ix){
+      b.querySelector('.tl').innerHTML=t('tabs')[ix];
+    });
+  });
+  /* counter caption keeps live numbers */
+  if(state.counted){document.getElementById('cnum').textContent='1,847';
+    var cc=document.getElementById('ccnt'); if(cc) cc.textContent='32';}
+  setRail(state.screen);
+}
+
+var rKick=document.getElementById('r-kicker'),rTit=document.getElementById('r-title'),
+    rF=document.getElementById('r-facts'),rN=document.getElementById('r-note');
+function setRail(n){
+  var r=D[cur].rail[n];rKick.textContent=r.no;rTit.textContent=r.t;rN.innerHTML=r.n;
+  rF.innerHTML=r.f.map(function(f){
+    var gold=f[0]==='g';
+    return '<div class="fact"><div class="n'+(gold?' gold':'')+'">'+(gold?f[1]:f[0])+'</div><div class="t">'+(gold?f[2]:f[1])+'</div></div>';
+  }).join('');
+}
+
+var screens=document.querySelectorAll('.screen');
+function show(n){
+  state.screen=n;
+  screens.forEach(function(s){s.classList.toggle('active',+s.dataset.screen===n);});
+  document.querySelectorAll('[data-tabs] button').forEach(function(b){b.classList.toggle('on',+b.dataset.go===n);});
+  setRail(n);
+  if(n===2) runCounter();
+}
+
+var icons=['\uD83D\uDC64','\uD83C\uDFDB','\uD83D\uDCCA'];
+document.querySelectorAll('[data-tabs]').forEach(function(nav){
+  [2,3,4].forEach(function(g,ix){
+    var b=document.createElement('button');b.dataset.go=g;
+    b.innerHTML='<span class="ti">'+icons[ix]+'</span><span class="tl"></span>';
+    b.onclick=function(){show(g);};
+    nav.appendChild(b);
+  });
+});
+
+document.getElementById('issueBtn').onclick=function(){
+  if(state.issued){show(2);return;}
+  state.issued=true;
+  document.getElementById('passport').classList.add('issued');
+  this.innerHTML=t('s1btn2');
+};
+
+function runCounter(){
+  if(state.counted)return;state.counted=true;
+  var cnum=document.getElementById('cnum');
+  var target=1847,ctry=32;
+  function setC(v,c){cnum.textContent=v.toLocaleString();var cc=document.getElementById('ccnt');if(cc)cc.textContent=c;}
+  if(reduce){setC(target,ctry);return;}
+  var start=null,dur=1100;
+  function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/dur,1);var e=1-Math.pow(1-p,3);
+    setC(Math.round(target*e),Math.round(ctry*e));if(p<1)requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+}
+
+document.querySelectorAll('[data-vote]').forEach(function(btn){
+  btn.onclick=function(){
+    if(state.voted)return;state.voted=true;
+    var yes=btn.dataset.vote==='yes';var py=yes?58:51,pn=100-py;
+    document.getElementById('vyes').style.width=py+'%';
+    document.getElementById('vno').style.width=pn+'%';
+    document.getElementById('pyes').textContent=py+'%';
+    document.getElementById('pno').textContent=pn+'%';
+    document.getElementById('vtotal').innerHTML=t('total2');
+    document.getElementById('votedMsg').classList.add('show');
+    document.querySelectorAll('[data-vote]').forEach(function(b){b.style.opacity=b===btn?'1':'.4';b.disabled=true;});
+  };
+});
+
+document.querySelector('[data-contrib]').onclick=function(){
+  if(state.contrib)return;state.contrib=true;
+  this.innerHTML=t('verified');this.classList.remove('todo');this.classList.add('done');
+  var f=document.getElementById('fulfil');f.innerHTML=t('duty2');f.classList.add('on');
+};
+
+document.getElementById('swapBtn').onclick=function(){
+  state.swapped=true;this.style.display='none';
+  document.getElementById('swapDone').classList.add('show');
+};
+
+document.querySelectorAll('[data-lang]').forEach(function(b){
+  b.onclick=function(){
+    cur=b.dataset.lang;
+    document.querySelectorAll('[data-lang]').forEach(function(x){x.classList.toggle('on',x===b);});
+    applyLang();
+  };
+});
+
+applyLang();
+show(1);
+})();
+</script>
+</body>
+</html>
